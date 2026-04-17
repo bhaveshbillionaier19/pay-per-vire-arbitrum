@@ -1,5 +1,6 @@
 function normalizeBlockchainName(value) {
-  return String(value || 'atribium').trim().toLowerCase();
+  const normalized = String(value || 'arbitrum').trim().toLowerCase();
+  return normalized === 'atribium' ? 'arbitrum' : normalized;
 }
 
 function titleCase(value) {
@@ -16,5 +17,5 @@ export const blockchainConfig = {
   blockchain,
   displayName:
     import.meta.env.VITE_BLOCKCHAIN_DISPLAY_NAME ||
-    (blockchain === 'aleo' ? 'Aleo' : blockchain === 'atribium' ? 'Atribium' : titleCase(blockchain)),
+    (blockchain === 'aleo' ? 'Aleo' : blockchain === 'arbitrum' ? 'Arbitrum' : titleCase(blockchain)),
 };

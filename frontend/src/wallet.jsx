@@ -280,7 +280,7 @@ export function PaymentWalletProvider({ children }) {
     return <AleoWalletIntegration>{children}</AleoWalletIntegration>;
   }
 
-  if (blockchainConfig.blockchain === 'atribium') {
+  if (blockchainConfig.blockchain === 'arbitrum') {
     return <EvmWalletProvider>{children}</EvmWalletProvider>;
   }
 
@@ -311,7 +311,7 @@ export function PaymentWalletButton() {
     return <WalletMultiButton />;
   }
 
-  if (blockchainConfig.blockchain === 'atribium') {
+  if (blockchainConfig.blockchain === 'arbitrum') {
     return (
       <button className="wallet-placeholder-button" type="button" onClick={() => connectWallet()}>
         {connected ? `${walletName} Connected` : 'Connect Wallet'}

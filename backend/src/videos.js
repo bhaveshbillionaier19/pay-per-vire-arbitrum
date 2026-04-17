@@ -1,8 +1,33 @@
+function extractYouTubeVideoId(sourceUrl) {
+  const value = String(sourceUrl || '').trim();
+
+  if (!value) {
+    return '';
+  }
+
+  try {
+    const url = new URL(value);
+
+    if (url.hostname === 'youtu.be') {
+      return url.pathname.replace(/^\/+/, '');
+    }
+
+    if (url.hostname.includes('youtube.com')) {
+      return url.searchParams.get('v') || '';
+    }
+  } catch {
+    return value;
+  }
+
+  return value;
+}
+
 export const videos = [
   {
     id: '1',
     title: 'Private Access Overview',
-    videoId: 'IXPhLr7zd30',
+    sourceUrl: 'https://youtu.be/IXPhLr7zd30',
+    videoId: extractYouTubeVideoId('https://youtu.be/IXPhLr7zd30'),
     price: '0.001',
     duration: '04:12',
     category: 'Product Demo',
@@ -11,7 +36,8 @@ export const videos = [
   {
     id: '2',
     title: 'Sample Implementation Walkthrough',
-    videoId: 'PfHxw_CvRKg',
+    sourceUrl: 'https://youtu.be/PfHxw_CvRKg',
+    videoId: extractYouTubeVideoId('https://youtu.be/PfHxw_CvRKg'),
     price: '0.001',
     duration: '06:44',
     category: 'Featured Sample',
@@ -21,7 +47,8 @@ export const videos = [
   {
     id: '3',
     title: 'ZK Payment Verification',
-    videoId: '0WEZCI-Xoaw',
+    sourceUrl: 'https://youtu.be/0WEZCI-Xoaw',
+    videoId: extractYouTubeVideoId('https://youtu.be/0WEZCI-Xoaw'),
     price: '0.001',
     duration: '05:18',
     category: 'Backend Flow',

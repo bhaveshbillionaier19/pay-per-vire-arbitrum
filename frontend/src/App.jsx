@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { discoverPayment, fetchPaymentConfig, fetchVideoAccess, fetchVideos, verifyPayment } from './api';
+import { apiBaseUrl, discoverPayment, fetchPaymentConfig, fetchVideoAccess, fetchVideos, verifyPayment } from './api';
 import { blockchainConfig } from './blockchainConfig';
 import { PaymentWalletButton, usePaymentWallet } from './wallet';
 
@@ -36,7 +36,10 @@ export default function App() {
         setVideos(items);
         setPaymentConfig(config);
       } catch (loadError) {
-        setError(loadError.response?.data?.error || 'Unable to load videos.');
+        setError(
+          loadError.response?.data?.error ||
+            `Unable to load videos from ${apiBaseUrl}. Check VITE_API_BASE_URL and backend deployment.`,
+        );
       } finally {
         setLoading(false);
       }

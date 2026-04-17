@@ -21,6 +21,13 @@ function titleCase(value) {
     .join(' ');
 }
 
+function parseOrigins(value) {
+  return String(value || '')
+    .split(',')
+    .map((entry) => entry.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
 const blockchain = normalizeBlockchainName(process.env.BLOCKCHAIN);
 const defaultDisplayName = blockchain === 'aleo' ? 'Aleo' : blockchain === 'atribium' ? 'Atribium' : titleCase(blockchain);
 const defaultPaymentAssetName = blockchain === 'aleo' ? 'Aleo credit' : blockchain === 'atribium' ? 'ETH' : 'network token';
@@ -52,6 +59,7 @@ const derivedMerchantAddress = deriveMerchantAddress();
 export const config = {
   port: Number(process.env.PORT || 4000),
   frontendOrigin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
+  frontendOrigins: parseOrigins(process.env.FRONTEND_ORIGIN || 'http://localhost:5173'),
   jwtSecret: process.env.JWT_SECRET || 'development-secret-change-me',
   tokenTtlSeconds: Number(process.env.TOKEN_TTL_SECONDS || 300),
   blockchain,

@@ -14,9 +14,21 @@ const app = express();
 const paymentGateway = getPaymentGateway();
 const thumbnailsPath = fileURLToPath(new URL('../public/thumbnails', import.meta.url));
 
+function normalizeOrigin(origin) {
+  return String(origin || '').trim().replace(/\/+$/, '');
+}
+
 app.use(
   cors({
-    origin: config.frontendOrigin,
+    origin(origin, callback) {
+      const normalizedOrigin = normalizeOrigin(origin);
+
+      if (!origin || config.frontendOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('Origin not allowed by CORS.'));
+    },
   }),
 );
 app.set('trust proxy', true);
