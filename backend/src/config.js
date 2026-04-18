@@ -10,7 +10,14 @@ for (const envPath of ['../../.env.local', '../.env', '../.env.local']) {
 }
 
 function normalizeBlockchainName(value) {
-  return String(value || 'arbitrum').trim().toLowerCase();
+  const normalized = String(value || 'arbitrum').trim().toLowerCase();
+  return normalized === 'atribium' ? 'arbitrum' : normalized;
+}
+
+function normalizeLegacyBranding(value, fallback = '') {
+  return String(value || fallback)
+    .trim()
+    .replace(/\batribium\b/gi, 'Arbitrum');
 }
 
 function titleCase(value) {
@@ -63,13 +70,18 @@ export const config = {
   jwtSecret: process.env.JWT_SECRET || 'development-secret-change-me',
   tokenTtlSeconds: Number(process.env.TOKEN_TTL_SECONDS || 300),
   blockchain,
-  blockchainDisplayName: process.env.BLOCKCHAIN_DISPLAY_NAME || defaultDisplayName,
-  networkName: process.env.NETWORK_NAME || defaultNetworkName,
-  blockchainApiUrl: process.env.BLOCKCHAIN_API_URL || process.env.ARBITRUM_RPC_URL || process.env.ALEO_API_URL || defaultRpcUrl,
+  blockchainDisplayName: normalizeLegacyBranding(process.env.BLOCKCHAIN_DISPLAY_NAME, defaultDisplayName),
+  networkName: normalizeLegacyBranding(process.env.NETWORK_NAME, defaultNetworkName),
+  blockchainApiUrl:
+    process.env.BLOCKCHAIN_API_URL || process.env.ARBITRUM_RPC_URL || process.env.ATRIBIUM_RPC_URL || process.env.ALEO_API_URL || defaultRpcUrl,
   networkPath: process.env.NETWORK_PATH || process.env.ALEO_NETWORK_PATH || defaultNetworkPath,
   chainId: process.env.CHAIN_ID || process.env.ALEO_CHAIN_ID || defaultChainId,
   explorerTxBaseUrl:
-    process.env.EXPLORER_TX_BASE_URL || process.env.ARBITRUM_EXPLORER_TX_BASE_URL || process.env.ALEO_EXPLORER_TX_BASE_URL || defaultExplorerTxBaseUrl,
+    process.env.EXPLORER_TX_BASE_URL ||
+    process.env.ARBITRUM_EXPLORER_TX_BASE_URL ||
+    process.env.ATRIBIUM_EXPLORER_TX_BASE_URL ||
+    process.env.ALEO_EXPLORER_TX_BASE_URL ||
+    defaultExplorerTxBaseUrl,
   paymentAssetName: process.env.PAYMENT_ASSET_NAME || defaultPaymentAssetName,
   paymentAssetSymbol: process.env.PAYMENT_ASSET_SYMBOL || defaultPaymentAssetSymbol,
   paymentAssetDecimals: Number(process.env.PAYMENT_ASSET_DECIMALS || defaultPaymentAssetDecimals),
@@ -89,9 +101,11 @@ export const config = {
     (String(process.env.CHAIN_ID || defaultChainId).startsWith('0x')
       ? String(process.env.CHAIN_ID || defaultChainId)
       : `0x${Number(process.env.CHAIN_ID || defaultChainId).toString(16)}`),
-  arbitrumRpcUrl: process.env.ARBITRUM_RPC_URL || process.env.BLOCKCHAIN_API_URL || defaultRpcUrl,
-  arbitrumExplorerTxBaseUrl: process.env.ARBITRUM_EXPLORER_TX_BASE_URL || process.env.EXPLORER_TX_BASE_URL || defaultExplorerTxBaseUrl,
-  arbitrumWalletAdapterPackage: process.env.ARBITRUM_WALLET_ADAPTER_PACKAGE || '',
-  arbitrumPaymentContractAddress: process.env.ARBITRUM_PAYMENT_CONTRACT_ADDRESS || '',
-  arbitrumTokenAddress: process.env.ARBITRUM_TOKEN_ADDRESS || '',
+  arbitrumRpcUrl: process.env.ARBITRUM_RPC_URL || process.env.ATRIBIUM_RPC_URL || process.env.BLOCKCHAIN_API_URL || defaultRpcUrl,
+  arbitrumExplorerTxBaseUrl:
+    process.env.ARBITRUM_EXPLORER_TX_BASE_URL || process.env.ATRIBIUM_EXPLORER_TX_BASE_URL || process.env.EXPLORER_TX_BASE_URL || defaultExplorerTxBaseUrl,
+  arbitrumWalletAdapterPackage: process.env.ARBITRUM_WALLET_ADAPTER_PACKAGE || process.env.ATRIBIUM_WALLET_ADAPTER_PACKAGE || '',
+  arbitrumPaymentContractAddress:
+    process.env.ARBITRUM_PAYMENT_CONTRACT_ADDRESS || process.env.ATRIBIUM_PAYMENT_CONTRACT_ADDRESS || '',
+  arbitrumTokenAddress: process.env.ARBITRUM_TOKEN_ADDRESS || process.env.ATRIBIUM_TOKEN_ADDRESS || '',
 };

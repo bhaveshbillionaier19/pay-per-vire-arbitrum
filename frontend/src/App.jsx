@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { apiBaseUrl, discoverPayment, fetchPaymentConfig, fetchVideoAccess, fetchVideos, verifyPayment } from './api';
-import { blockchainConfig } from './blockchainConfig';
+import { blockchainConfig, normalizeDisplayName } from './blockchainConfig';
 import { PaymentWalletButton, usePaymentWallet } from './wallet';
 
 const initialNotice = 'Connect your wallet, pay the merchant, and unlock the secure embed.';
@@ -51,6 +51,7 @@ export default function App() {
   const paymentAssetName = paymentConfig?.paymentAssetName || 'token';
   const paymentCapability = paymentConfig?.capabilities?.walletPayment !== false;
   const verificationCapability = paymentConfig?.capabilities?.transactionVerification !== false;
+  const displayBlockchainName = normalizeDisplayName(paymentConfig?.blockchainDisplayName, blockchainConfig.displayName);
 
   function updateTransactionInput(videoId, value) {
     setTransactionInputs((current) => ({
@@ -60,7 +61,7 @@ export default function App() {
   }
 
   async function completeUnlock(video, transactionId) {
-    setNotice(`Payment broadcast detected. Verifying the transaction on ${paymentConfig?.blockchainDisplayName || blockchainConfig.displayName}...`);
+    setNotice(`Payment broadcast detected. Verifying the transaction on ${displayBlockchainName}...`);
 
     const { token } = await verifyPayment({
       videoId: video.id,
@@ -88,7 +89,7 @@ export default function App() {
   async function autoDiscoverTransaction(video) {
     for (let attempt = 1; attempt <= DISCOVERY_ATTEMPTS; attempt += 1) {
       setNotice(
-        `Waiting for ${paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} to index your payment... (${attempt}/${DISCOVERY_ATTEMPTS})`,
+        `Waiting for ${displayBlockchainName} to index your payment... (${attempt}/${DISCOVERY_ATTEMPTS})`,
       );
 
       const result = await discoverPayment({
@@ -119,12 +120,12 @@ export default function App() {
       if (!paymentCapability) {
         throw new Error(
           paymentConfig?.integrationMessage ||
-            `${paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} wallet payments are not configured yet.`,
+            `${displayBlockchainName} wallet payments are not configured yet.`,
         );
       }
 
       if (!connected || !walletAddress || !canTransact) {
-        throw new Error(`Connect a supported ${paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} wallet before trying to pay.`);
+        throw new Error(`Connect a supported ${displayBlockchainName} wallet before trying to pay.`);
       }
 
       if (!paymentConfig?.merchantAddress) {
@@ -176,7 +177,7 @@ export default function App() {
       if (!verificationCapability) {
         throw new Error(
           paymentConfig?.integrationMessage ||
-            `${paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} verification is not configured yet.`,
+            `${displayBlockchainName} verification is not configured yet.`,
         );
       }
 
@@ -211,7 +212,7 @@ export default function App() {
       {
         label: 'Network',
         value: paymentConfig?.networkName || paymentConfig?.chainId || 'pending',
-        detail: `${paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} wallet payment flow`,
+        detail: `${displayBlockchainName} wallet payment flow`,
       },
       {
         label: 'Unlock Window',
@@ -224,7 +225,7 @@ export default function App() {
         detail: 'Premium videos ready to unlock',
       },
     ],
-    [paymentConfig, videos.length],
+    [displayBlockchainName, paymentConfig, videos.length],
   );
 
   return (
@@ -237,7 +238,7 @@ export default function App() {
           </div>
           <PaymentWalletButton />
         </div>
-        <p className="eyebrow">{paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} Pay-Per-View</p>
+        <p className="eyebrow">{displayBlockchainName} Pay-Per-View</p>
         <div className="hero-grid">
           <div className="hero-copy-block">
             <h1>Wallet payment. Verified access. Embedded playback.</h1>
@@ -247,7 +248,7 @@ export default function App() {
             </p>
 
             <div className="hero-pill-row">
-              <span className="hero-pill">{paymentConfig?.blockchainDisplayName || blockchainConfig.displayName} Payments</span>
+              <span className="hero-pill">{displayBlockchainName} Payments</span>
               <span className="hero-pill">One-Time Access Tokens</span>
               <span className="hero-pill">Hidden YouTube Delivery</span>
             </div>
