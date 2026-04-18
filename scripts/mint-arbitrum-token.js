@@ -14,8 +14,8 @@ for (const envPath of ['.env.local', 'backend/.env', 'backend/.env.local']) {
 
 const [, , recipient, amount] = process.argv;
 const privateKey = process.env.PRIVATE_KEY || process.env.WALLET_PRIVATE_KEY || '';
-const rpcUrl = process.env.ATRIBIUM_RPC_URL || process.env.BLOCKCHAIN_API_URL || 'https://sepolia-rollup.arbitrum.io/rpc';
-const tokenAddress = process.env.ATRIBIUM_TOKEN_ADDRESS || process.env.ATRIBIUM_PAYMENT_CONTRACT_ADDRESS || '';
+const rpcUrl = process.env.ARBITRUM_RPC_URL || process.env.BLOCKCHAIN_API_URL || 'https://sepolia-rollup.arbitrum.io/rpc';
+const tokenAddress = process.env.ARBITRUM_TOKEN_ADDRESS || process.env.ARBITRUM_PAYMENT_CONTRACT_ADDRESS || '';
 const tokenDecimals = Number(process.env.PAYMENT_ASSET_DECIMALS || process.env.PPV_TOKEN_DECIMALS || 18);
 
 if (!privateKey) {
@@ -23,11 +23,11 @@ if (!privateKey) {
 }
 
 if (!tokenAddress) {
-  throw new Error('Missing ATRIBIUM_TOKEN_ADDRESS in backend/.env.');
+  throw new Error('Missing ARBITRUM_TOKEN_ADDRESS in backend/.env.');
 }
 
 if (!recipient || !amount) {
-  throw new Error('Usage: node scripts/mint-atribium-token.js <recipientAddress> <amount>');
+  throw new Error('Usage: node scripts/mint-arbitrum-token.js <recipientAddress> <amount>');
 }
 
 const provider = new JsonRpcProvider(rpcUrl);

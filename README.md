@@ -15,7 +15,7 @@ The core PPV flow is now chain-agnostic:
 
 ## Migration status
 
-- The `atribium` path is now wired as an EVM payment flow targeting Arbitrum Sepolia by default.
+- The `arbitrum` path is now wired as an EVM payment flow targeting Arbitrum Sepolia by default.
 - The backend can verify either native wallet transfers or ERC-20 token transfers over JSON-RPC.
 - The frontend uses an injected EVM wallet flow for payment and manual verification.
 - Aleo remains available as the older reference implementation.
@@ -51,9 +51,9 @@ cp frontend/.env.example frontend/.env
 PRIVATE_KEY=your_private_key_here
 ```
 
-4. The app defaults to the Atribium setup used here:
+4. The app defaults to the Arbitrum setup used here:
 
-- Display name: `Atribium`
+- Display name: `Arbitrum`
 - Network: `Arbitrum Sepolia`
 - Chain ID: `421614`
 - RPC: `https://sepolia-rollup.arbitrum.io/rpc`
@@ -65,7 +65,7 @@ For token payments, set these in `backend/.env` or `backend/.env.local`:
 - `PAYMENT_ASSET_NAME=PayPerView Token`
 - `PAYMENT_ASSET_SYMBOL=PPV`
 - `PAYMENT_ASSET_DECIMALS=18`
-- `ATRIBIUM_TOKEN_ADDRESS=<deployed_token_address>`
+- `ARBITRUM_TOKEN_ADDRESS=<deployed_token_address>`
 
 If needed, override those values in `backend/.env`.
 
@@ -80,7 +80,7 @@ npm run dev
 - Frontend: `http://localhost:5173`
 - Backend: `http://localhost:4000`
 
-## Current Atribium flow
+## Current Arbitrum flow
 
 1. The frontend fetches `/videos` and `/payment-config`.
 2. The user connects an injected EVM wallet such as MetaMask.
@@ -111,8 +111,8 @@ If you want to switch the project back to Aleo:
 
 This repo includes a mintable ERC-20 PPV token contract and scripts:
 
-- Deploy token: `npm run atribium:deploy-token`
-- Mint tokens: `npm run atribium:mint-token -- <recipientAddress> <amount>`
+- Deploy token: `npm run arbitrum:deploy-token`
+- Mint tokens: `npm run arbitrum:mint-token -- <recipientAddress> <amount>`
 
 ## Aleo reference implementation
 

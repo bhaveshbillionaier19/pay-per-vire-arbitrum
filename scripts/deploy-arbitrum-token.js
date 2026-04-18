@@ -14,7 +14,7 @@ for (const envPath of ['.env.local', 'backend/.env', 'backend/.env.local']) {
 }
 
 const privateKey = process.env.PRIVATE_KEY || process.env.WALLET_PRIVATE_KEY || '';
-const rpcUrl = process.env.ATRIBIUM_RPC_URL || process.env.BLOCKCHAIN_API_URL || 'https://sepolia-rollup.arbitrum.io/rpc';
+const rpcUrl = process.env.ARBITRUM_RPC_URL || process.env.BLOCKCHAIN_API_URL || 'https://sepolia-rollup.arbitrum.io/rpc';
 const tokenName = process.env.PPV_TOKEN_NAME || 'PayPerView Token';
 const tokenSymbol = process.env.PPV_TOKEN_SYMBOL || 'PPV';
 const tokenDecimals = Number(process.env.PPV_TOKEN_DECIMALS || process.env.PAYMENT_ASSET_DECIMALS || 18);

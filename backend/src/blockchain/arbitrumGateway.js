@@ -5,7 +5,7 @@ import { getVideoById } from '../videos.js';
 import { formatAtomicUnits, toAtomicUnits } from './shared.js';
 
 const TX_HASH_PATTERN = /^0x[a-fA-F0-9]{64}$/;
-const provider = new JsonRpcProvider(config.atribiumRpcUrl || config.blockchainApiUrl);
+const provider = new JsonRpcProvider(config.arbitrumRpcUrl || config.blockchainApiUrl);
 const erc20Interface = new Interface([
   'event Transfer(address indexed from, address indexed to, uint256 value)',
   'function transfer(address to, uint256 amount) returns (bool)',
@@ -22,7 +22,7 @@ function normalizeAddress(address) {
 }
 
 export function getPaymentConfig() {
-  const tokenAddress = config.atribiumTokenAddress || config.atribiumPaymentContractAddress;
+  const tokenAddress = config.arbitrumTokenAddress || config.arbitrumPaymentContractAddress;
   const isTokenMode = config.paymentMode === 'erc20';
 
   return {
@@ -33,8 +33,8 @@ export function getPaymentConfig() {
     chainIdHex: config.chainIdHex,
     networkName: config.networkName,
     networkPath: config.networkPath,
-    rpcUrl: config.atribiumRpcUrl || config.blockchainApiUrl,
-    explorerTxBaseUrl: config.atribiumExplorerTxBaseUrl || config.explorerTxBaseUrl,
+    rpcUrl: config.arbitrumRpcUrl || config.blockchainApiUrl,
+    explorerTxBaseUrl: config.arbitrumExplorerTxBaseUrl || config.explorerTxBaseUrl,
     paymentMode: config.paymentMode,
     paymentAssetName: config.paymentAssetName,
     paymentAssetSymbol: config.paymentAssetSymbol,
@@ -56,7 +56,7 @@ export async function verifyPaymentTransaction({ transactionId, videoId, walletA
   const video = getVideoById(videoId);
   const requiredAmountAtomic = video ? BigInt(toAtomicUnits(video.price, config.paymentAssetDecimals)) : 0n;
   const isTokenMode = config.paymentMode === 'erc20';
-  const tokenAddress = config.atribiumTokenAddress || config.atribiumPaymentContractAddress;
+  const tokenAddress = config.arbitrumTokenAddress || config.arbitrumPaymentContractAddress;
 
   assertCondition(video, 'Unknown video.');
   assertCondition(config.merchantAddress, 'Merchant address is not configured on the backend.');
@@ -70,7 +70,7 @@ export async function verifyPaymentTransaction({ transactionId, videoId, walletA
   const transaction = await provider.getTransaction(transactionId);
   const receipt = await provider.getTransactionReceipt(transactionId);
 
-  assertCondition(transaction, 'Transaction was not found on the configured Atribium RPC.');
+  assertCondition(transaction, 'Transaction was not found on the configured Arbitrum RPC.');
   assertCondition(receipt, 'Transaction receipt is not available yet. Wait a few seconds and verify again.');
   assertCondition(receipt.status === 1, 'Transaction failed on-chain.');
   assertCondition(transaction.to, 'Transaction recipient is missing.');
@@ -124,7 +124,7 @@ export async function verifyPaymentTransaction({ transactionId, videoId, walletA
     ok: true,
     video,
     verificationMode: isTokenMode ? 'erc20_transfer' : 'native_transfer',
-    explorerUrl: `${(config.atribiumExplorerTxBaseUrl || config.explorerTxBaseUrl).replace(/\/$/, '')}/${transactionId}`,
+    explorerUrl: `${(config.arbitrumExplorerTxBaseUrl || config.explorerTxBaseUrl).replace(/\/$/, '')}/${transactionId}`,
   };
 }
 

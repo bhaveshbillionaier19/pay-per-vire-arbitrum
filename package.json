@@ -13,8 +13,8 @@
     "start": "npm run start -w backend",
     "aleo:estimate:testnet": "node aleo/scripts/deploy-testnet.js --estimate-only",
     "aleo:deploy:testnet": "node aleo/scripts/deploy-testnet.js",
-    "atribium:deploy-token": "node scripts/deploy-atribium-token.js",
-    "atribium:mint-token": "node scripts/mint-atribium-token.js"
+    "arbitrum:deploy-token": "node scripts/deploy-arbitrum-token.js",
+    "arbitrum:mint-token": "node scripts/mint-arbitrum-token.js"
   },
   "devDependencies": {
     "@openzeppelin/contracts": "^5.6.1",

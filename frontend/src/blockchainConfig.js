@@ -1,6 +1,5 @@
 function normalizeBlockchainName(value) {
-  const normalized = String(value || 'arbitrum').trim().toLowerCase();
-  return normalized === 'atribium' ? 'arbitrum' : normalized;
+  return String(value || 'arbitrum').trim().toLowerCase();
 }
 
 function titleCase(value) {

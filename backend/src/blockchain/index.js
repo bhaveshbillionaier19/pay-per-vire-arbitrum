@@ -1,12 +1,12 @@
 import { config } from '../config.js';
 import * as aleoGateway from './aleoGateway.js';
-import * as atribiumGateway from './atribiumGateway.js';
+import * as arbitrumGateway from './arbitrumGateway.js';
 
 const gateways = {
   aleo: aleoGateway,
-  atribium: atribiumGateway,
+  arbitrum: arbitrumGateway,
 };
 
 export function getPaymentGateway() {
-  return gateways[config.blockchain] || atribiumGateway;
+  return gateways[config.blockchain] || arbitrumGateway;
 }
